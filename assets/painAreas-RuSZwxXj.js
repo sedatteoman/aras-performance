@@ -1,1 +1,0 @@
-import{Pt as e}from"./sports-CGmfI6I5.js";var t=[[`Baş`,`head`],[`Arka bacak`,`hamstring`],[`Ön bacak`,`quad`],[`Diz`,`knee`],[`Kasık`,`groin`],[`Ayak bileği`,`ankle`],[`Baldır`,`calf`],[`Bel`,`lowerBack`],[`Sırt`,`back`],[`Omuz`,`shoulder`],[`Diğer`,`other`]],n=n=>{let r=t.find(([e])=>e===n);return r?e(`pain.area.${r[1]}`,n):n};export{n,t};
