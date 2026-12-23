@@ -1,13 +1,14 @@
 (() => {
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)]
   const hareket = document.documentElement.classList.contains('h')
+  const darMi = () => innerHeight > innerWidth || innerWidth < 560 // dik telefon düzeni
   const sinir = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ara = (a, b, t) => a + (b - a) * t
   const yumusak = t => t * t * (3 - 2 * t), dilim = (p, a, b) => yumusak(sinir((p - a) / (b - a)))
   const yer = (el, kok) => { let x = 0, y = 0; for (let e = el; e && e !== kok; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop } return { x, y, g: el.offsetWidth, b: el.offsetHeight } }
 
   /* ---- Telefon gövdesi: kalınlık, yan duvar, arka kapak ---- */
   if (hareket) $$('.tel').forEach(tel => {
-    if (tel.closest('.cerceve') && innerWidth < 768) return
+    if (tel.closest('.cerceve') && innerWidth < 768 && darMi()) return
     const kalin = tel.offsetWidth * .07 || 20, n = tel.classList.contains('donen') ? 12 : 7, f = document.createDocumentFragment()
     tel.style.setProperty('--d', kalin + 'px')
     for (let i = n; i >= 1; i--) { const k = document.createElement('div'); k.className = 'kat'; k.style.transform = `translateZ(${-kalin * i / n + .5}px)`; f.append(k) }
@@ -45,7 +46,7 @@
 
   function olc() {
     const W = kutu.offsetWidth, H = kutu.offsetHeight
-    O = { W, H, dar: innerWidth < 768 || innerHeight > innerWidth }
+    O = { W, H, dar: darMi() }
     // Filmin başlangıç kutusu: kadrajı kapla, sporcuyu görünür tut
     let vh = Math.max(H, W / oran), vw = vh * oran
     O.v0 = { x: O.dar ? sinir(W * .5 - vw * sporcu, W - vw, 0) : W - vw, y: 0, g: vw, b: vh }
@@ -201,7 +202,7 @@
     sekme.forEach((s, i) => { s.setAttribute('aria-selected', i === secili); s.tabIndex = i === secili ? 0 : -1 })
     if (odak) sekme[secili].focus({ preventScroll: true })
     $('.sekme-iz').style.transform = `translateX(${secili * 100}%)`
-    const genis = innerWidth >= 768 && innerWidth > innerHeight, w = $('.tel', halka).offsetWidth, ac = genis ? Math.min(innerWidth * .29, w * 1.22) : w * 1.06
+    const genis = !darMi(), w = $('.tel', halka).offsetWidth, ac = genis ? Math.min(innerWidth * .29, w * 1.22) : w * 1.06
     goz.forEach((g, i) => {
       const f = (i - secili + 3) % 3, y = f === 2 ? -1 : f
       g.classList.toggle('on-da', !f); g.style.zIndex = f ? 1 : 2

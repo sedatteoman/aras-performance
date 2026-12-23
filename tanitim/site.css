@@ -3,7 +3,7 @@
 @font-face{font-family:Archivo;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/tanitim/font/archivo-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/tanitim/font/archivo.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--kirik:#fbf5ea;--krem:#f4e7d2;--bal:#efc596;--petrol:#0d4759;--murekkep:#10252f;--kirmizi:#b81d2c;--gece:#0a1826;
-  --kenar:clamp(20px,5.200vw,88px);--yay:cubic-bezier(.2,.8,.2,1)}
+  --kenar:max(clamp(20px,5.200vw,88px),calc(env(safe-area-inset-left) + 8px),calc(env(safe-area-inset-right) + 8px));--yay:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--kirik)}
 body{font:450 1.0625rem/1.5 Archivo,system-ui,sans-serif;color:var(--murekkep);background:var(--kirik);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -233,7 +233,7 @@ html:not(.h) .ozet{position:relative;grid-row:1;align-self:start;padding-bottom:
 
 @media (max-width:767px) and (orientation:portrait){html:not(.h) .gece-foto img{height:80%}.gece-foto::after{background:linear-gradient(0deg,#050d16 0 20%,#050d16e0 38%,#050d1600 62%)}}
 /* Kısa telefon */
-@media (max-width:767px) and (max-height:640px){
+@media (max-width:767px) and (max-height:640px) and (orientation:portrait){
   .acilis-yazi p{font-size:1rem;margin-top:12px}
   .h .dene{gap:16px;padding-top:18px}
   .dene-yazi p,.adim p{font-size:1rem;margin-top:8px;line-height:1.4}
@@ -243,7 +243,7 @@ html:not(.h) .ozet{position:relative;grid-row:1;align-self:start;padding-bottom:
   .gece-yazi p{font-size:1rem;margin-top:10px}.h .gece-yazi{padding-bottom:22px}
 }
 /* Tablet ve geniş ekran */
-@media (min-width:768px){
+@media (min-width:768px),(min-width:560px) and (orientation:landscape){
   body{font-size:1.1875rem}
   h2{font-size:clamp(2.9rem,5.200vw,5.250rem)}
   h3{font-size:clamp(1.6rem,2.200vw,2.1rem)}
@@ -291,7 +291,7 @@ html:not(.h) .ozet{position:relative;grid-row:1;align-self:start;padding-bottom:
   .ozet{font-size:clamp(2.6rem,4.7vw,5rem)}.h .ozet{left:44%;top:0;height:100%;display:grid;align-content:center;padding-top:0}
 }
 /* Yan yana düzen: yatay telefon ve masaüstü */
-@media (min-width:768px) and (orientation:landscape){
+@media (min-width:560px) and (orientation:landscape){
   .dene{--w:clamp(290px,25vw,372px)}
   .dene,.h .dene{grid-template-columns:1.1fr 1fr;align-items:center;gap:40px}
   .h .dene{padding-block:0;grid-template-rows:100%}
@@ -317,7 +317,7 @@ html:not(.h) .ozet{position:relative;grid-row:1;align-self:start;padding-bottom:
   .film-kutu{min-height:0}
   .acilis-yazi h1{font-size:2.9rem}.h .ara-yazi{font-size:2.15rem}.acilis-yazi p{font-size:1.0625rem;max-width:25em;margin-top:12px}
   .h .acilis-yazi,.acilis-yazi{padding-bottom:22px}
-  .dene{--w:290px}.h .dene{align-items:start;padding-top:26px}.h .dene-yazi{align-self:center;max-height:100%}
+  .dene{--w:256px}.h .dene{align-items:start;padding-top:26px}.h .dene-yazi{align-self:center;max-height:100%}
   /* Alçak ekranda “Süper!” tuşu kadraja girsin */
   .h .dene .sar{transition:transform .5s var(--yay)}.h .dene .sar:has([data-durum="1"]){transform:translateY(-130px)}
   .cift .foto img{height:100vh;min-height:0}
@@ -325,8 +325,16 @@ html:not(.h) .ozet{position:relative;grid-row:1;align-self:start;padding-bottom:
   .agri-foto{min-height:100vh}.agri-yazi{padding-block:40px}
   .agri-tus{width:300px;margin-bottom:26px}
   .uc,.izin{padding-top:64px}
-  .ikili{align-items:start}.ikili .cerceve{overflow:hidden}.yari-veli .cerceve{height:calc(var(--w)*1.369)!important}.yari-hoca .cerceve{height:calc(var(--w)*1.028)!important}.yari-hoca .tel{position:absolute}.h .ikili .cerceve{transform:none}.kopru{align-self:center;font-size:1.125rem}.ikili{gap:12px;grid-template-columns:auto 150px auto}.izin{--w:308px}
+  .ikili{align-items:start}.ikili .cerceve{overflow:hidden}.yari-veli .cerceve{height:calc(var(--w)*1.369)!important}.yari-hoca .cerceve{height:calc(var(--w)*1.028)!important}.yari-hoca .tel{position:absolute}.h .ikili .cerceve{transform:none}.kopru{align-self:center;font-size:1.125rem}.ikili{gap:12px;grid-template-columns:auto 118px auto}.izin{--w:290px}
   .son{--w:280px;min-height:0}.son-yazi{padding-block:44px}.son h2{font-size:6.8rem}.son p{font-size:1.125rem;margin-top:18px}.dugme.ters{margin-top:18px}.son .sar{margin-top:44px;margin-bottom:-400px}
   .gece-yazi{width:54%;padding-bottom:26px}.gece-yazi p{font-size:1rem;margin-top:10px}
+}
+/* Yan tutulan küçük telefon (iPhone SE) */
+@media (min-width:560px) and (max-width:767px) and (orientation:landscape) and (max-height:500px){
+  .dene,.h .tur-alan{--w:250px}.cift{--w:230px}.dene,.h .dene{gap:24px}
+  .acilis-yazi h1{font-size:2.5rem}h2,.h .ara-yazi{font-size:1.9rem}
+  .izin{--w:236px}.ikili{gap:10px;grid-template-columns:auto 112px auto}.kopru{font-size:1rem}
+  .son{--w:230px}.son h2{font-size:5.4rem}
+  .sekmeler{width:min(460px,100% - 2*var(--kenar))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
