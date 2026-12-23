@@ -17,8 +17,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Equry Fit · Genç sporcunun uykusu, yemeği, antrenmanı cebinde</title>
 <meta name="description" content="Genç sporcular için uyku, beslenme ve antrenman takibi. Sporcu işaretler, veli izler, hoca ayrıntıyı veli açarsa görür.">
-<meta name="theme-color" content="#0c1c2c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23BA1F2B'/%3E%3Cpath d='M45 15H21v34h24M21 15v34' fill='none' stroke='%23F6F7F5' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24 32h14' stroke='%23F6F7F5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f7f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231444c0'/%3E%3Cpath d='M45 15H21v34h24M21 32h20' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://equryfit.com/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -28,262 +28,190 @@
 <meta property="og:url" content="https://equryfit.com/">
 <meta property="og:title" content="Equry Fit · Uykusu, yemeği, antrenmanı cebinde">
 <meta property="og:description" content="Genç sporcular için uyku, beslenme ve antrenman takibi.">
-<meta property="og:image" content="https://equryfit.com/tanitim/paylasim-2.jpg">
+<meta property="og:image" content="https://equryfit.com/tanitim/paylasim-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/tanitim/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('h');document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/tanitim/site.css?v=4">
+<link rel="preload" href="/equry/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tanitim/site.css?v=5">
+<noscript><style>.tus{display:none}</style></noscript>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
-<header class="ust" id="ust">
-  <a class="ad" href="#basi" aria-label="Equry Fit, sayfanın başı">Equry Fit</a>
+<header class="ust">
+  <a class="ad" href="/?tanitim" aria-label="Equry Fit, sayfanın başı">Equry Fit</a>
   <a class="dugme" href="/giris">Uygulamayı aç</a>
 </header>
 
 <main id="icerik">
 
-<!-- Açılış: film telefonun ekranına girer, ekran gerçek uygulamaya dönüşür -->
-<section class="acilis" id="basi" aria-label="Equry Fit nedir">
-  <div class="sahne">
-    <div class="film-kutu">
-      <div class="film">
-        <div class="film-ic">
-          <video id="film" muted playsinline preload="auto" poster="/tanitim/gorsel/mac-1200.webp" width="1344" height="768" tabindex="-1" aria-hidden="true"><source src="/tanitim/gorsel/mac.mp4" type="video/mp4"></video>
-          <picture><source media="(min-width:900px)" srcset="/tanitim/gorsel/mac-2048.webp"><img id="film-kare" src="/tanitim/gorsel/mac-1200.webp" alt="Yağmurlu gece maçında topa koşan genç futbolcu" width="1200" height="675"></picture>
-        </div>
-        <div class="film-golge"></div>
-      </div>
-      <div class="acilis-yazi">
-        <h1><span>Uykusu, yemeği,</span> <span>antrenmanı</span> <span>cebinde.</span></h1>
-        <p>Genç sporcular için uyku, beslenme ve antrenman takibi. Sporcu işaretler, veli izler, hoca ayrıntıyı veli açarsa görür.</p>
-      </div>
-      <button class="durdur" id="durdur" type="button" aria-label="Filmi durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d1" d="M8 6v12M16 6v12"/><path class="d2" d="M8 5l11 7-11 7z"/></svg></button>
-    </div>
-
-    <div class="dene" id="dene">
-      <div class="dene-yazi" aria-live="polite">
-        <p class="ara-yazi">Maç bir gün. Hazırlık her gün.</p>
-        <div data-adim="0"><h2>Tek iş. Tek tuş.</h2><p>Uygulama sıradaki işi söyler, sporcu yapar ve işaretler. Bu gerçek ekran: <b>“Yaptım!” tuşuna sen bas.</b></p></div>
-        <div data-adim="1" hidden><h2>İlk yıldız geldi.</h2><p>Altı işin üçü tamam, günün ilk yıldızı geldi. Sporcu yaptıkça sonrakine yaklaşır. <b>“Süper!” tuşuna bas.</b></p></div>
-        <div data-adim="2" hidden><h2>Sırada ara öğün var.</h2><p>Ders bitti, sıradaki iş 16:20’de. Yeni yıldıza 1 görev kaldı. <button class="yazi-dugme" type="button" id="bastan">Baştan dene</button></p></div>
-      </div>
-      <div class="sar">
-        <div class="poz" id="acilis-poz">
-          <div class="tel" id="tel-dene" data-durum="0" style="--ust:#edf7ef">
-            <div class="on"><div class="ekran">
-              <div class="durum"><i>15:20</i><b></b><s></s></div>
-              <div class="sayfa">
-                <img decoding="sync" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="Uygulamanın Bugün ekranı: sırada 15:10 ders çalışma, altında Yaptım!, 15 dk sonra ve Yapamadım düğmeleri">
-                <img decoding="sync" class="kat-1" src="/tanitim/ekran/yildiz.webp" width="780" height="1688" alt="">
-                <img decoding="sync" class="kat-2" src="/tanitim/ekran/sonra.webp" width="780" height="1688" alt="">
-                <button class="tus tus-yaptim" type="button" aria-label="Yaptım!"></button>
-                <button class="tus tus-super" type="button" aria-label="Süper!" hidden></button>
-              </div>
-            </div></div>
-          </div>
-          <svg class="yildiz" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13.2 27.6 30.3 4.1-22.2 21 5.5 30.1L50 74.200 23.200 88.800l5.500-30.100-22.200-21 30.300-4.100z"/></svg>
-        </div>
-      </div>
-    </div>
+<section class="kapak">
+  <div class="kapak-yazi">
+    <h1>Uykusu, yemeği, antrenmanı cebinde.</h1>
+    <p>Genç sporcular için uyku, beslenme ve antrenman takibi. Sporcu işaretler, veli izler, hoca ayrıntıyı veli açarsa görür.</p>
+    <a class="dugme buyuk" href="/giris">Uygulamayı aç</a>
+  </div>
+  <div class="kapak-sahne">
+    <div class="tel"><img src="/tanitim/g/ders.webp" width="780" height="1688" alt="Uygulamanın Bugün ekranı: sırada 15:30 ders çalışma, altında Yaptım! düğmesi"></div>
+    <img class="nesne canta" data-kay="-.10" src="/equry/today-bag.webp" width="1000" height="699" alt="">
+    <img class="nesne top" data-kay=".16" src="/equry/today-ball.webp" width="640" height="616" alt="">
   </div>
 </section>
 
-<!-- Anlat, ben yazayım -->
-<section class="cift anlat" id="anlat">
-  <div class="yazi">
+<section class="film" aria-label="Maç bir gün, hazırlık her gün">
+  <picture><source media="(min-width:900px)" srcset="/tanitim/g/mac-2048.webp"><img src="/tanitim/g/mac-1200.webp" width="1200" height="675" alt="Yağmurlu gece maçında topa koşan genç futbolcu"></picture>
+  <video id="film" muted loop playsinline preload="none" width="1344" height="768" tabindex="-1" aria-hidden="true" data-src="/tanitim/g/mac.mp4"></video>
+  <h2><span>Maç bir gün.</span> <span>Hazırlık her gün.</span></h2>
+  <button class="durdur" id="durdur" type="button" aria-label="Filmi durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d1" d="M8.500 6v12M15.500 6v12"/><path class="d2" d="M9 6l9 6-9 6z"/></svg></button>
+</section>
+
+<!-- Sporcunun günü: her kart bir saat, bir nesne, uygulamanın o saatteki gerçek ekranı -->
+<section class="gun" aria-labelledby="gun-b">
+  <h2 id="gun-b">Sporcunun bir günü</h2>
+
+  <article class="an an-1">
+    <div class="an-yazi">
+      <p class="saat">07:30</p>
+      <h3>Kahvaltıda ne var, belli.</h3>
+      <p>Öğünün saati ve tabağı ekranda. Yiyince tek tuşa basar, farklı bir şey yediyse onu yazar.</p>
+    </div>
+    <div class="an-sahne">
+      <div class="tel"><img loading="lazy" src="/tanitim/g/kahvalti.webp" width="780" height="1688" alt="Yemek ekranı: sırada 07:30 kahvaltı; omlet, ekmek, süt, muz"></div>
+      <img class="nesne" loading="lazy" data-kay="-.08" src="/equry/food-eggs.webp" width="600" height="524" alt="">
+    </div>
+  </article>
+
+  <article class="an an-2" id="dene" data-durum="0">
+    <div class="an-yazi" aria-live="polite">
+      <p class="saat"><span class="k0">15:30</span><span class="k1" hidden>16:15</span></p>
+      <div class="k0"><h3>Tek iş. Tek tuş.</h3><p>Uygulama sıradaki işi söyler, sporcu yapar ve işaretler. <b>Telefondaki “Yaptım!” düğmesine bas.</b></p></div>
+      <div class="k1" hidden><h3>İlk yıldız geldi.</h3><p>Sıradaki iş ara öğün, çünkü akşam antrenman var. Uygulama antrenmana aç gitme der. <button class="yazi-dugme" type="button" id="bastan">Baştan dene</button></p></div>
+    </div>
+    <div class="an-sahne">
+      <div class="tel">
+        <img loading="lazy" src="/tanitim/g/ders.webp" width="780" height="1688" alt="Bugün ekranı: 11 işin 4’ü tamam, sırada 15:30 ders çalışma">
+        <img class="k1-ekran" loading="lazy" src="/tanitim/g/ara.webp" width="780" height="1688" alt="">
+        <button class="tus" type="button" id="yaptim" aria-label="Yaptım!"></button>
+      </div>
+      <img class="nesne k0-nesne" loading="lazy" data-kay="-.08" src="/equry/today-notebook.webp" width="480" height="457" alt="">
+      <img class="nesne k1-nesne" loading="lazy" data-kay="-.08" src="/equry/food-banana.webp" width="600" height="525" alt="">
+    </div>
+  </article>
+
+  <article class="an an-3">
+    <div class="an-yazi">
+      <p class="saat">17:35</p>
+      <h3>Evden çıkış saati.</h3>
+      <p>Antrenman 18:00’de. Yol süresi hesaba katılır, çanta 20 dakika önceden hazır olur. Sporcu da veli de bilir.</p>
+    </div>
+    <div class="an-sahne">
+      <div class="tel"><img loading="lazy" src="/tanitim/g/canta.webp" width="780" height="1688" alt="Bugün ekranı: 17:15 antrenman çantası, evden çıkış 17:35"></div>
+      <img class="nesne genis" loading="lazy" data-kay="-.08" src="/equry/today-bag.webp" width="1000" height="699" alt="">
+    </div>
+  </article>
+
+  <article class="an an-4">
+    <img class="gece" loading="lazy" src="/tanitim/g/uyku-2048.webp" width="2048" height="1152" alt="Ay ışığında uyuyan genç sporcu, sandalyede mavi forması">
+    <div class="an-yazi">
+      <p class="saat">22:00</p>
+      <h3>Son iş: uyku.</h3>
+      <p>Uyku da planın parçası. Yatma saati, antrenman gibi günün programında durur.</p>
+    </div>
+    <div class="an-sahne">
+      <div class="tel"><img loading="lazy" src="/tanitim/g/uyku.webp" width="780" height="1688" alt="Bugün ekranı: 11 işin 10’u tamam, üç yıldız, sırada 22:00 uyku"></div>
+    </div>
+  </article>
+</section>
+
+<section class="anlat">
+  <div class="anlat-yazi">
     <h2>Söylüyor, uygulama yazıyor.</h2>
-    <p>Sporcu klavyenin mikrofonuna basar, ne yediğini ve ne yaptığını anlatır. Uygulama bunu kayıtlara ayırır, sporcu onaylar.</p>
+    <blockquote>“kahvaltıda <mark>iki yumurta</mark> yedim <mark>bir bardak süt</mark> içtim <mark>yarım saat kitap</mark> okudum”</blockquote>
+    <p>Sporcu klavyenin mikrofonuna basar ve anlatır. Uygulama cümleyi kayıtlara ayırır, sporcu bakıp onaylar.</p>
     <p class="ince">Ses kaydı tutulmaz. Yazı yapay zekâya gönderilmez.</p>
   </div>
-  <picture class="foto"><source media="(max-width:767px) and (orientation:portrait)" srcset="/tanitim/gorsel/kahvalti-dikey.webp"><img loading="lazy" src="/tanitim/gorsel/kahvalti-2048.webp" width="2048" height="1152" alt="Mutfakta kahvaltı eden genç sporcu, masada süt, peynir ve ekmek"></picture>
-  <div class="sar">
-    <div class="poz" data-egim="9">
-      <div class="tel" id="tel-anlat" data-durum="0" style="--ust:#777c78">
-        <div class="on"><div class="ekran">
-          <div class="durum"><i>15:20</i><b></b><s></s></div>
-          <div class="sayfa">
-            <img decoding="sync" loading="lazy" src="/tanitim/ekran/anlat-1.webp" width="780" height="1688" alt="Anlat ekranı. Kutuda: kahvaltıda iki yumurta yedim bir bardak süt içtim yarım saat kitap okudum">
-            <img decoding="sync" loading="lazy" class="kat-1" src="/tanitim/ekran/anlat-2.webp" width="780" height="1688" alt="">
-            <button class="tus tus-goster" type="button" aria-label="Hazır, göster"></button>
-            <button class="tus tus-basa" type="button" aria-label="Baştan anlat" hidden></button>
-          </div>
-        </div></div>
-      </div>
-    </div>
-    <p class="ipucu" id="anlat-ipucu" aria-live="polite">“Hazır, göster” tuşuna bas, cümle iki kayda ayrılsın.</p>
+  <div class="anlat-sahne">
+    <div class="tel arka" style="--ust:#7d7c7a"><img loading="lazy" src="/tanitim/g/anlat1.webp" width="780" height="1688" alt="Anlat ekranı: söylenen cümle kutuda yazılı"></div>
+    <div class="tel" style="--ust:#7c7b79"><img loading="lazy" src="/tanitim/g/anlat2.webp" width="780" height="1688" alt="Doğru mu anladım? ekranı: kahvaltı 2 yumurta, 1 bardak süt; kitap okuma 30 dakika"></div>
   </div>
 </section>
 
-<!-- Takvim -->
-<section class="cift takvim" id="takvim">
-  <div class="yazi">
-    <h2>17:40’ta evden çık.</h2>
-    <p>Antrenman, maç ve evden çıkış saati aynı takvimde. Okuldan sonra ne var, sporcu da veli de bilir.</p>
-  </div>
-  <picture class="foto"><source media="(max-width:767px) and (orientation:portrait)" srcset="/tanitim/gorsel/okul-dikey.webp"><img loading="lazy" src="/tanitim/gorsel/okul-2048.webp" width="2048" height="1152" alt="Akşam güneşinde spor çantasıyla okuldan çıkan genç sporcu"></picture>
-  <div class="sar">
-    <div class="poz" data-egim="-9">
-      <div class="tel" style="--ust:#eff7ef">
-        <div class="on"><div class="ekran">
-          <div class="durum"><i>15:20</i><b></b><s></s></div>
-          <div class="sayfa">
-            <img decoding="sync" loading="lazy" src="/tanitim/ekran/takvim.webp" width="780" height="1688" alt="Takvim ekranı: bugün takım antrenmanı 18:00 ile 19:30 arası, evden çıkış 17:40, üç gün sonra lig maçı">
-            <span class="isaret" style="--x:32;--y:934;--g:716;--b:230;--t:1688"></span>
-          </div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Dönen telefon: tavsiye, tarif, kupa -->
-<section class="tur" id="tur" aria-label="Beslenme ve kupalar">
-  <div class="sahne">
-    <div class="tur-yazi">
-      <div class="adim" data-renk="0">
-        <div><h2>Antrenmana aç gitme.</h2><p>Uygulama antrenman saatine bakar, ne zaman yemesi gerektiğini söyler.</p></div>
-        <div class="parca" style="--p1:1270;--p2:1548"><img decoding="sync" loading="lazy" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="Bugünün tavsiyesi: Antrenman saat 18:00. Antrenmandan 2-3 saat önce bir öğün ye; antrenmana aç gitme."></div>
-      </div>
-      <div class="adim" data-renk="1">
-        <div><h2>Bugün ne pişsin?</h2><p>Tarifler uygulamanın içinde. Öğünler ve içtiği su da aynı yerde.</p></div>
-        <div class="parca" style="--p1:440;--p2:1180"><img decoding="sync" loading="lazy" src="/tanitim/ekran/tarif.webp" width="780" height="1688" alt="Tarifler ekranı: muzlu yulaf lapası, menemen ve tam buğday ekmeği"></div>
-      </div>
-      <div class="adim" data-renk="2">
-        <div><h2>Kupa, düzenli olana.</h2><p>Yıldız, gün serisi, rütbe ve kupa vitrini. Kilo, kalori ya da fazla antrenman için ödül yok.</p></div>
-        <div class="parca" style="--p1:290;--p2:770"><img decoding="sync" loading="lazy" src="/tanitim/ekran/kupalar.webp" width="780" height="1688" alt="Kupalarım ekranı: rütbe altyapı oyuncusu, 43 yıldız, 3 gün seri"></div>
-      </div>
-    </div>
-    <div class="tur-alan" aria-hidden="true">
-      <div class="sar"><div class="poz" id="tur-poz">
-        <div class="tel donen" data-durum="0" style="--ust:#edf7ef">
-          <div class="on"><div class="ekran">
-            <div class="durum"><i>15:20</i><b></b><s></s></div>
-            <div class="sayfa">
-              <img decoding="sync" loading="lazy" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="">
-              <img decoding="sync" loading="lazy" class="kat-1" src="/tanitim/ekran/tarif.webp" width="780" height="1688" alt="">
-              <img decoding="sync" loading="lazy" class="kat-2" src="/tanitim/ekran/kupalar.webp" width="780" height="1688" alt="">
-              <span class="isaret i0" style="--x:32;--y:1286;--g:716;--b:262;--t:1688"></span><span class="isaret i1" style="--x:32;--y:456;--g:716;--b:472;--t:1688"></span><span class="isaret i2" style="--x:32;--y:304;--g:716;--b:450;--t:1688"></span>
-            </div>
-          </div></div>
-        </div>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Ağrı -->
-<section class="agri" id="agri">
-  <picture class="agri-foto"><source media="(max-width:767px) and (orientation:portrait)" srcset="/tanitim/gorsel/antrenman-dikey.webp"><img loading="lazy" src="/tanitim/gorsel/antrenman-2048.webp" width="2048" height="1152" alt="Gece antrenmanında ellerini beline koymuş, antrenörünü dinleyen sporcu"></picture>
+<section class="agri">
+  <picture><source media="(max-width:767px)" srcset="/tanitim/g/antrenman-dikey.webp"><img loading="lazy" src="/tanitim/g/antrenman-2048.webp" width="2048" height="1152" alt="Gece antrenmanında antrenörünü dinleyen sporcu"></picture>
   <div class="agri-yazi">
-    <div class="agri-tus"><img decoding="sync" loading="lazy" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="Bugün ekranındaki düğme: Ağrım var. Haber ver, dinlen."></div>
     <h2>Ağrı varsa dur.</h2>
     <p>Sporcu ağrısını yazınca uygulama zorlamayı durdurmasını ve bir yetişkine söylemesini önerir. Teşhis koymaz.</p>
   </div>
+  <div class="agri-kart" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M19 14c1.500-1.500 3-3.200 3-5.500A5.500 5.500 0 0 0 12 5.200 5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7zM3.500 12h5l1.500-3 3 5.500 1.500-2.500h6"/></svg></i><span><b>Ağrım var</b>Haber ver, dinlen</span></div>
 </section>
 
-<!-- Aynı gün, üç ekran -->
-<section class="uc" id="uc">
-  <h2>Aynı gün, üç ayrı ekran.</h2>
-  <div class="sekmeler" role="tablist" aria-label="Kimin ekranı">
-    <button role="tab" type="button" id="s0" aria-controls="p0" aria-selected="true">Sporcu</button>
-    <button role="tab" type="button" id="s1" aria-controls="p1" aria-selected="false" tabindex="-1">Veli</button>
-    <button role="tab" type="button" id="s2" aria-controls="p2" aria-selected="false" tabindex="-1">Antrenör</button>
-    <i class="sekme-iz" aria-hidden="true"></i>
-  </div>
-  <div class="halka" id="halka" data-secili="0">
-    <div class="goz" role="tabpanel" id="p0" aria-labelledby="s0">
-      <div class="sar"><div class="poz"><div class="tel" style="--ust:#edf7ef"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="sayfa"><img decoding="sync" loading="lazy" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="Sporcunun Bugün ekranı">
-          <span class="isaret" style="--x:32;--y:522;--g:716;--b:444;--t:1688"></span></div>
-      </div></div></div></div></div>
-      <div class="goz-yazi"><h3>Sporcu ne yapacağını görür.</h3><p>Sıradaki iş, saati ve günün tavsiyesi. Bitirince işaretler, yaptıkça yıldıza yaklaşır.</p></div>
-    </div>
-    <div class="goz" role="tabpanel" id="p1" aria-labelledby="s1">
-      <div class="sar"><div class="poz"><div class="tel" style="--ust:#fff"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="sayfa"><img decoding="sync" loading="lazy" src="/tanitim/ekran/veli.webp" width="780" height="2000" alt="Velinin Raporlar ekranı: PDF ve Excel düğmeleri, haftalık plana uyum oranları">
-          <span class="isaret" style="--x:32;--y:1002;--g:716;--b:396;--t:2000"></span></div>
-      </div></div></div></div></div>
-      <div class="goz-yazi"><h3>Veli haftanın nasıl geçtiğini görür.</h3><p>Günün özeti, uyarılar ve haftalık rapor. Raporu PDF ya da Excel olarak indirir.</p></div>
-    </div>
-    <div class="goz" role="tabpanel" id="p2" aria-labelledby="s2">
-      <div class="sar"><div class="poz"><div class="tel" style="--ust:#fff"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="sayfa"><img decoding="sync" loading="lazy" src="/tanitim/ekran/hoca-gun.webp" width="780" height="2200" alt="Antrenörün Bugün ekranı: Deniz 6 saat 40 dakika uyumuş, yorgunluğu 10 üzerinden 8">
-          <span class="isaret" style="--x:32;--y:838;--g:716;--b:612;--t:2200"></span></div>
-      </div></div></div></div></div>
-      <div class="goz-yazi"><h3>Antrenör kimin yorgun olduğunu görür.</h3><p>Uyku, yorgunluk, ağrı ve sabah formu tek ekranda, bütün öğrenciler alt alta.</p></div>
-    </div>
+<section class="uc" aria-labelledby="uc-b">
+  <h2 id="uc-b">Aynı gün, üç ayrı ekran.</h2>
+  <div class="uc-sira" data-tasabilir tabindex="0" role="group" aria-label="Sporcu, veli ve hoca ekranları">
+    <figure><div class="tel"><img loading="lazy" src="/tanitim/g/ders.webp" width="780" height="1688" alt="Sporcunun Bugün ekranı"></div><figcaption><h3>Sporcu</h3><p>Sıradaki işi görür, bitirince işaretler, yıldızını toplar.</p></figcaption></figure>
+    <figure><div class="tel"><img loading="lazy" src="/tanitim/g/veli.webp" width="780" height="1688" alt="Velinin özet ekranı: 11 işin 4’ü yapıldı, öğünler, su ve uyku"></div><figcaption><h3>Veli</h3><p>Günün nasıl gittiğini bir bakışta görür. Haftalık raporu indirir.</p></figcaption></figure>
+    <figure><div class="tel"><img loading="lazy" src="/tanitim/g/hoca.webp" width="780" height="1688" alt="Hocanın Bugün ekranı: 5 öğrenciden 3’ü sabah formunu yazdı, Deniz hasta ve yorgun"></div><figcaption><h3>Hoca</h3><p>Velinin izin verdiği kadarıyla kim yorgun, kim hasta, alt alta görür.</p></figcaption></figure>
   </div>
 </section>
 
-<!-- İzin -->
-<section class="izin" id="izin">
-  <div class="yazi">
-    <h2>Veli açarsa hoca görür.</h2>
+<section class="izin" aria-labelledby="izin-b">
+  <div class="izin-yazi">
+    <h2 id="izin-b">Veli açarsa hoca görür.</h2>
     <p>Tek istisna güvenlik: sporcu ağrı bildirirse hoca yalnız “ağrı bildirdi” işaretini görür. Ayrıntısını yine veli açar.</p>
-    <p><b>Dene: velinin ekranında bir satırı kapat, hocanın ekranına bak.</b></p>
+    <p><b>Dene: velinin listesinden bir satırı kapat, hocanın ekranına bak.</b></p>
   </div>
-  <div class="ikili">
-    <div class="yari yari-veli">
+  <div class="izin-iki">
+    <div class="kart veli-k">
       <p class="kim">Velinin ekranı</p>
-      <div class="cerceve"><div class="tel" id="tel-veli" style="--ust:#fff"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="bas"><img decoding="sync" loading="lazy" src="/tanitim/ekran/izin-acik.webp" width="800" height="1900" alt=""></div>
-        <div class="sayfa" style="--kay:72;--boy:760"><img decoding="sync" loading="lazy" src="/tanitim/ekran/izin-acik.webp" width="800" height="1900" alt="Velinin izin ekranı. Başlık: Hocanız bunları görsün mü?">
-          <div class="alt-kapali" aria-hidden="true"></div>
-          <div class="satirlar" id="satirlar"></div></div>
-      </div></div></div></div>
+      <h3>Hocanız bunları görsün mü?</h3>
+      <div id="satirlar">
+        <label><span>Uyku</span><input type="checkbox" role="switch" checked data-h="uyku"></label>
+        <label><span>Yorgunluk, enerji ve nabız</span><input type="checkbox" role="switch" checked data-h="yorgun nabiz"></label>
+        <label><span>Ağrı ve sakatlık</span><input type="checkbox" role="switch" checked data-h="agri"></label>
+        <label><span>Hastalık bildirimi</span><input type="checkbox" role="switch" checked data-h="hasta"></label>
+        <label><span>Yemek kayıtları</span><input type="checkbox" role="switch" checked data-h="yemek"></label>
+        <label><span>Kitap okuma</span><input type="checkbox" role="switch" checked data-h="kitap"></label>
+      </div>
     </div>
-    <p class="kopru" id="kopru" aria-live="polite">Hepsi açık. Hoca hepsini görüyor.</p>
-    <div class="yari yari-hoca">
+    <div class="kart hoca-k">
       <p class="kim">Hocanın ekranı</p>
-      <div class="cerceve"><div class="tel" id="tel-hoca" style="--ust:#fff"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="bas"><img decoding="sync" loading="lazy" src="/tanitim/ekran/hoca-acik.webp" width="800" height="3000" alt=""></div>
-        <div class="sayfa" style="--kay:84;--boy:1200"><img decoding="sync" loading="lazy" src="/tanitim/ekran/hoca-acik.webp" width="800" height="3000" alt="Hocanın ekranında Deniz: uyku, yorgunluk, sabah nabzı, kitap, hastalık, ağrı ve yedikleri">
-          <div class="hucreler" id="hucreler" aria-hidden="true"></div></div>
-      </div></div></div></div>
+      <h3><i>D</i>Deniz</h3>
+      <dl id="hucreler">
+        <div data-k="uyku"><dt>Uyku</dt><dd>6 sa 40 dk</dd></div>
+        <div data-k="yorgun"><dt>Yorgunluk</dt><dd>8/10</dd></div>
+        <div data-k="nabiz"><dt>Sabah nabzı</dt><dd>64 atım/dk</dd></div>
+        <div data-k="kitap"><dt>Kitap</dt><dd>20 dk</dd></div>
+        <div data-k="hasta"><dt>Hastalık</dt><dd>Yok</dd></div>
+        <div data-k="agri"><dt>Ağrı, sakatlık</dt><dd>Kayıt yok</dd></div>
+        <div data-k="yemek"><dt>Yedikleri</dt><dd>Kahvaltı: 2 yumurta, 1 bardak süt</dd></div>
+      </dl>
+      <p class="durum" id="durum" aria-live="polite">Hepsi açık. Hoca hepsini görüyor.</p>
     </div>
   </div>
-  <div class="soz">
-    <p>Veli seçimini istediği an değiştirir.</p>
-    <p>Hoca ile sporcu arasında veliden gizli mesajlaşma yok.</p>
-    <p>Kilo ve vücut ölçüleri, veli ayrıca açmadıkça görünmez.</p>
+  <ul class="soz">
+    <li>Veli seçimini istediği an değiştirir.</li>
+    <li>Hoca ile sporcu arasında veliden gizli mesajlaşma yok.</li>
+    <li>Kilo ve vücut ölçüleri, veli ayrıca açmadıkça görünmez.</li>
+  </ul>
+</section>
+
+<section class="kupa">
+  <div class="kemer"><img loading="lazy" src="/equry/cabinet-trophy.webp" width="520" height="796" alt="Lacivert kaideli gümüş kupa"></div>
+  <div class="kupa-yazi">
+    <h2>Kupa, düzenli olana.</h2>
+    <p>Yıldız, gün serisi, seviye ve kupa vitrini. Uyku, kahvaltı ve kitap düzene girdikçe vitrin dolar.</p>
+    <p><b>Kilo, kalori ya da fazla antrenman için ödül yok.</b></p>
+    <div class="odul" aria-hidden="true"><img loading="lazy" src="/equry/award-sleep.webp" width="320" height="311" alt=""><img loading="lazy" src="/equry/award-breakfast.webp" width="360" height="354" alt=""><img loading="lazy" src="/equry/award-book.webp" width="300" height="368" alt=""><img loading="lazy" src="/equry/award-week.webp" width="300" height="415" alt=""></div>
   </div>
 </section>
 
-<!-- Gece -->
-<section class="gece" id="gece">
-  <div class="sahne">
-    <p class="ozet"><span>Sporcu işaretler.</span> <span>Veli izin verir.</span> <span>Hoca görür.</span></p>
-    <picture class="gece-foto"><source media="(max-width:767px) and (orientation:portrait)" srcset="/tanitim/gorsel/uyku-dikey.webp"><img loading="lazy" src="/tanitim/gorsel/uyku-2048.webp" width="2048" height="1152" alt="Ay ışığında uyuyan genç sporcu, sandalyede kırmızı forması"></picture>
-    <div class="gece-yazi">
-      <h2>Son görev: uyku.</h2>
-      <p>Uyku da planın parçası. Yatma saati, antrenman gibi günün programında durur.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Son çağrı -->
-<section class="son" id="son">
-  <div class="son-yazi">
-    <h2>Sıra <span>sende.</span></h2>
-    <p>Uykuyu, yemeği ve antrenmanı bugün tek ekranda topla.</p>
-    <a class="dugme buyuk ters" href="/giris">Uygulamayı aç</a>
-    <p class="ince">Telefonun tarayıcısında açılır, ana ekrana eklenir. Mağazadan indirmek gerekmez.</p>
-  </div>
-  <div class="sar"><div class="poz" data-egim="-16">
-      <div class="tel" style="--ust:#edf7ef"><div class="on"><div class="ekran">
-        <div class="durum"><i>15:20</i><b></b><s></s></div>
-        <div class="sayfa"><img decoding="sync" loading="lazy" src="/tanitim/ekran/bugun.webp" width="780" height="1688" alt="Uygulamanın Bugün ekranı"></div>
-      </div></div></div>
-  </div></div>
+<section class="son">
+  <h2>Sıra sende.</h2>
+  <p>Uykuyu, yemeği ve antrenmanı bugün tek ekranda topla.</p>
+  <a class="dugme buyuk ters" href="/giris">Uygulamayı aç</a>
+  <p class="ince">Telefonun tarayıcısında açılır, ana ekrana eklenir. Mağazadan indirmek gerekmez.</p>
+  <img loading="lazy" src="/equry/today-bag.webp" width="1000" height="699" alt="">
 </section>
 </main>
 
@@ -291,6 +219,6 @@
   <p class="ad">Equry Fit</p>
   <p>Görsellerdeki kişiler yapay zekâyla üretilmiştir. Ekranlardaki isimler ve kayıtlar örnektir.</p>
 </footer>
-<script src="/tanitim/site.js?v=4" defer></script>
+<script src="/tanitim/site.js?v=5" defer></script>
 </body>
 </html>
