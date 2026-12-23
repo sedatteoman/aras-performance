@@ -25,13 +25,16 @@
   /* ---------- ölçü ---------- */
   function measure() {
     vw = root.clientWidth; vh = window.innerHeight;
+    // Kısa ekran kararı adres çubuğu açıkkenki yüksekliğe göredir: çubuk gizlenince düzen değişip sayfa zıplamasın
+    var fh = byScene[1].frame.offsetHeight || vh, phone = vw <= 760 && vw <= vh;
+    root.classList.toggle('short', phone && fh <= 700); root.classList.toggle('tiny', phone && fh <= 600);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     stage.resize(canvas.clientWidth || vw, canvas.clientHeight || vh, dpr);
-    stage.short = vw <= 760 && vw <= vh && vh <= 700;
+    stage.short = phone && fh <= 700;
     stage.tab = !!(window.matchMedia && window.matchMedia('(min-width: 761px) and (max-aspect-ratio: 4/5)').matches);   // dik tablet: css ile aynı koşul
     var sy = window.pageYOffset;
     secs.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.top = r.top + sy; s.h = r.height; });
-    var mob = vw <= 760 && vw <= vh, sh = mob && vh <= 700;     // telefonda bazı yazılar sırayla gelir: aynı yeri paylaşırlar
+    var mob = phone, sh = phone && fh <= 820;     // telefonda bazı yazılar sırayla gelir: aynı yeri paylaşırlar
     secs.forEach(function (s) { s.items.forEach(function (it) { var v = ((sh && it.el.getAttribute('data-s')) || (mob && it.el.getAttribute('data-m')) || it.el.getAttribute('data-at')).split(' '); it.a = +v[0]; it.b = +v[1]; }); });
     measureTokens(); measureField();
   }
@@ -304,12 +307,17 @@
   function kick() { if (!raf && !doc.hidden) raf = requestAnimationFrame(frame); }
 
   window.addEventListener('scroll', kick, { passive: true });
-  var rz = 0; window.addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { measure(); kick(); }); });
+  var rz = 0; window.addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { measure(); if (doc.hidden) return; cancelAnimationFrame(raf); frame(performance.now()); }); });
   doc.addEventListener('visibilitychange', function () { if (!doc.hidden) { lastTs = performance.now(); kick(); } });
   window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { stage.pointer[0] = (e.clientX / vw - 0.5) * 2; stage.pointer[1] = (e.clientY / vh - 0.5) * 2; } }, { passive: true });
   stage.onRestore = function () { measure(); kick(); };
   // klavyeyle gelen odak, görünmeyen bir düğmede kalmasın
+  // (parmak ya da fareyle dokunulan düğme zaten görünür; o an kaydırmak dokunuşu boşa düşürür)
+  var byPointer = false;
+  window.addEventListener('pointerdown', function () { byPointer = true; }, { capture: true, passive: true });
+  window.addEventListener('keydown', function () { byPointer = false; }, true);
   doc.addEventListener('focusin', function (e) {
+    if (byPointer) return;
     var sc = e.target.closest ? e.target.closest('.sc') : null; if (!sc) return;
     var s = byScene[+sc.getAttribute('data-scene')], a = 0.16, b = 0.97;
     if (e.target.closest('.recs')) { a = 0.76; b = 0.88; }

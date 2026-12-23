@@ -26,11 +26,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 
 /* gök: yukarıdan ufka, ufukta ince bir ışık, altında yer */
-#sky { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0;
+#sky { position: fixed; left: 0; top: 0; width: 100%; height: 100%; height: 100dvh; z-index: 0;
   background: linear-gradient(to bottom, rgba(0,0,0,0) var(--hy), var(--gnd) var(--hy), var(--bot) 100%),
     radial-gradient(ellipse 62% 24% at var(--gx) var(--hy), var(--glow), rgba(0,0,0,0) 74%),
     linear-gradient(to bottom, var(--top) 0%, var(--mid) var(--my), var(--low) var(--ly), var(--hor) var(--hy), var(--gnd) var(--hy), var(--bot) 100%); }
-#stage, .stage2 { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 2; pointer-events: none; display: block; }
+#stage, .stage2 { position: fixed; left: 0; top: 0; width: 100%; height: 100%; height: 100dvh; z-index: 2; pointer-events: none; display: block; }
 html.rm #stage { transition: opacity .28s linear; }
 html:not(.js) #stage, html:not(.js) #sky { display: none; }
 
@@ -64,29 +64,29 @@ html.js [data-at] { will-change: opacity, transform; }
 .now-2 button, .btn-re { min-height: 44px; font-weight: 620; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-align: left; }
 
 /* ---------- 1 ---------- */
-.h1 { position: absolute; left: var(--pad); bottom: 9vh; font-weight: 800; line-height: .84; letter-spacing: -.02em; white-space: nowrap; }
+.h1 { position: absolute; left: var(--pad); bottom: calc(var(--vh) * 0.09); font-weight: 800; line-height: .84; letter-spacing: -.02em; white-space: nowrap; }
 .h1 span { display: block; }
 .h1 .sig { display: inline; }
-.h1 .l1 { font-stretch: 62%; font-size: clamp(46px, 8.6vw, 170px); font-weight: 760; margin-bottom: 16vh; }   /* iki satırın arasından ufuk geçer: maç gökte, gün yerde */
+.h1 .l1 { font-stretch: 62%; font-size: clamp(46px, 8.6vw, 170px); font-weight: 760; margin-bottom: calc(var(--vh) * 0.16); }   /* iki satırın arasından ufuk geçer: maç gökte, gün yerde */
 .h1 .l2 { font-stretch: 125%; font-size: clamp(42px, 11.4vw, 232px); margin-top: .1em; margin-left: -.04em; }
-.lede { position: absolute; left: var(--pad); top: 17vh; max-width: 27ch; font-size: clamp(17px, 1.4vw, 21px); color: var(--fg2); text-wrap: pretty; }
+.lede { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.17); max-width: 27ch; font-size: clamp(17px, 1.4vw, 21px); color: var(--fg2); text-wrap: pretty; }
 html.js .h1 .l1 { animation: squeeze 1.5s cubic-bezier(.2,.7,.1,1) .15s both; }
 html.js .h1 .l2 { animation: widen 1.7s cubic-bezier(.2,.7,.1,1) .45s both; }
 @keyframes squeeze { from { font-stretch: 125%; opacity: 0; } 40% { opacity: 1; } to { font-stretch: 62%; opacity: 1; } }
 @keyframes widen { from { font-stretch: 62%; opacity: 0; } 40% { opacity: 1; } to { font-stretch: 125%; opacity: 1; } }
 
 /* ---------- 2 ---------- */
-.sum { position: absolute; left: var(--pad); top: 17vh; font-weight: 780; line-height: .9; font-size: clamp(40px, 6.4vw, 120px); letter-spacing: -.02em; white-space: nowrap; }
+.sum { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.17); font-weight: 780; line-height: .9; font-size: clamp(40px, 6.4vw, 120px); letter-spacing: -.02em; white-space: nowrap; }
 .sum .a { font-stretch: 125%; } .sum .op { font-stretch: 100%; font-weight: 300; margin: 0 .16em; } .sum .b { font-stretch: 62%; color: var(--sig); }
-.take { position: absolute; left: var(--pad); top: calc(17vh + clamp(40px, 6.4vw, 120px) + 22px); max-width: 24ch; font-size: clamp(18px, 1.6vw, 24px); font-weight: 520; text-wrap: balance; }
-.q { position: absolute; left: var(--pad); top: 15vh; font-weight: 800; line-height: .88; letter-spacing: -.022em; font-size: clamp(44px, 9.4vw, 190px); font-stretch: 70%; }
+.take { position: absolute; left: var(--pad); top: calc(calc(var(--vh) * 0.17) + clamp(40px, 6.4vw, 120px) + 22px); max-width: 24ch; font-size: clamp(18px, 1.6vw, 24px); font-weight: 520; text-wrap: balance; }
+.q { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.15); font-weight: 800; line-height: .88; letter-spacing: -.022em; font-size: clamp(44px, 9.4vw, 190px); font-stretch: 70%; }
 .q span { display: block; }
 .q span:first-child { display: inline-block; margin-right: .16em; }
 .q .num { display: inline-block; font-stretch: 125%; }
-.after { position: absolute; left: var(--pad); bottom: 11vh; max-width: 25ch; font-size: clamp(17px, 1.4vw, 21px); color: var(--fg2); text-wrap: pretty; }
+.after { position: absolute; left: var(--pad); bottom: calc(var(--vh) * 0.11); max-width: 25ch; font-size: clamp(17px, 1.4vw, 21px); color: var(--fg2); text-wrap: pretty; }
 
 /* ---------- 3 ---------- */
-.s3 .col { position: absolute; left: var(--pad); top: 13vh; width: min(34vw, 460px); }
+.s3 .col { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.13); width: min(34vw, 460px); }
 .s3 .body { margin-top: 18px; }
 .plan { font-size: 16px; line-height: 1.5; max-width: 320px; font-stretch: 88%; color: var(--fg2); }
 .plan li { display: flex; gap: 12px; border-top: 1px solid var(--line); padding: 2px 0; }
@@ -95,7 +95,7 @@ html.js .h1 .l2 { animation: widen 1.7s cubic-bezier(.2,.7,.1,1) .45s both; }
 .plan li.on { color: var(--sig); font-weight: 700; }
 .plan li.tot { color: var(--fg); font-weight: 700; border-top-color: currentColor; }
 html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.now { position: absolute; z-index: 3; right: var(--pad); top: 13vh; width: 292px; border-top: 2px solid currentColor; padding-top: 12px; }
+.now { position: absolute; z-index: 3; right: var(--pad); top: calc(var(--vh) * 0.13); width: 292px; border-top: 2px solid currentColor; padding-top: 12px; }
 .now-k { font-size: 14px; font-weight: 600; color: var(--fg2); letter-spacing: .01em; }
 .now-k span:first-child { color: var(--fg); font-weight: 780; }
 .now-k span:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sig); margin-right: 8px; }
@@ -104,7 +104,7 @@ html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; c
 .btn-do { margin-top: 16px; width: 100%; }
 .btn-do svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .now-2 { display: flex; gap: 22px; margin-top: 6px; }
-.dial { position: absolute; left: 0; right: 0; bottom: 0; height: 56vh; touch-action: pan-y; cursor: grab; }
+.dial { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--vh) * 0.56); touch-action: pan-y; cursor: grab; }
 .dial:active { cursor: grabbing; }
 .dial:focus-visible { outline-offset: -8px; }
 .tick { position: absolute; left: 0; top: 0; width: 0; height: 0; }
@@ -118,13 +118,13 @@ html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; c
 .hint { position: absolute; left: var(--pad); bottom: 22px; font-size: 14px; color: var(--fg2); }
 
 /* ---------- 4 ---------- */
-.s4 .h2 { position: absolute; left: var(--pad); top: 13vh; }
-.say { position: absolute; left: var(--pad); top: 27vh; width: min(57vw, 880px); }
+.s4 .h2 { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.13); }
+.say { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.27); width: min(57vw, 880px); }
 .say p { font-size: clamp(30px, 5vw, 86px); line-height: 1.3; font-weight: 660; font-stretch: 78%; letter-spacing: -.014em; }
 .say .w { display: inline-block; white-space: nowrap; transform-origin: 50% 88%; }
 .slot { display: inline-block; position: relative; }
 .slot::after { content: ""; position: absolute; left: .03em; right: .03em; bottom: .2em; height: 2px; background: currentColor; opacity: var(--gap, 0); }
-.recs { position: absolute; right: var(--pad); bottom: 8vh; width: 320px; border-top: 2px solid currentColor; padding-top: 12px; }
+.recs { position: absolute; right: var(--pad); bottom: calc(var(--vh) * 0.08); width: 320px; border-top: 2px solid currentColor; padding-top: 12px; }
 .recs-h { font-size: 22px; font-weight: 800; font-stretch: 100%; letter-spacing: -.01em; padding-bottom: 12px; }
 .rec { position: relative; border-top: 1px solid var(--line); padding: 11px 46px 12px 0; }
 .rec-t { font-size: 18px; font-weight: 780; }
@@ -132,19 +132,19 @@ html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; c
 .chk { position: absolute; right: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; display: grid; place-items: center; }
 .chk svg { width: 20px; height: 20px; fill: none; stroke: var(--chalk); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; position: relative; }
 .recs-b { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-.facts { position: absolute; left: var(--pad); bottom: 8vh; max-width: 40ch; font-size: clamp(17px, 1.3vw, 19px); color: var(--fg2); text-wrap: pretty; }
+.facts { position: absolute; left: var(--pad); bottom: calc(var(--vh) * 0.08); max-width: 40ch; font-size: clamp(17px, 1.3vw, 19px); color: var(--fg2); text-wrap: pretty; }
 
 /* ---------- 5 ---------- */
-.s5 .col { position: absolute; left: var(--pad); top: 13vh; width: min(31vw, 430px); }
+.s5 .col { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.13); width: min(31vw, 430px); }
 .s5 .h2 { max-width: 12ch; }
 .s5 .body { margin-top: 16px; max-width: 30ch; }
-.filters { display: grid; justify-items: start; margin-top: 2.6vh; }
+.filters { display: grid; justify-items: start; margin-top: calc(var(--vh) * 0.026); }
 .filters button { min-height: 44px; padding: 2px 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; font-stretch: 70%; letter-spacing: -.005em; opacity: .62; text-align: left; transition: opacity .3s, font-weight .3s, font-stretch .45s cubic-bezier(.2,.7,.1,1); }
 .filters button b { font-weight: inherit; margin-left: .3em; font-stretch: 125%; }
 .filters button[aria-pressed="true"] { font-weight: 800; font-stretch: 100%; opacity: 1; }
 .fsum { font-size: 16px; font-weight: 620; margin-top: 4px; min-height: 1.45em; max-width: 30ch; }
-.rule { margin-top: 2.8vh; padding-top: 12px; border-top: 1px solid var(--line); max-width: 34ch; font-size: 17px; font-weight: 520; text-wrap: pretty; }
-.field { position: absolute; left: 37vw; right: var(--pad); top: 14vh; bottom: 84px; }
+.rule { margin-top: calc(var(--vh) * 0.028); padding-top: 12px; border-top: 1px solid var(--line); max-width: 34ch; font-size: 17px; font-weight: 520; text-wrap: pretty; }
+.field { position: absolute; left: 37vw; right: var(--pad); top: calc(var(--vh) * 0.14); bottom: 84px; }
 .tags { position: absolute; left: 0; top: 0; font-size: 14px; }
 .tags span { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.12; font-weight: 760; font-stretch: 88%; text-align: center; will-change: transform, opacity; }
 .tags span small { display: block; font-weight: 520; font-size: .9em; font-stretch: 78%; }
@@ -152,9 +152,9 @@ html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; c
 .fine { position: absolute; right: var(--pad); bottom: 22px; font-size: 14px; color: var(--fg2); max-width: 58ch; text-align: right; text-wrap: pretty; }
 
 /* ---------- 6 ---------- */
-.s6 .col { position: absolute; left: var(--pad); top: 13vh; width: min(38vw, 500px); }
+.s6 .col { position: absolute; left: var(--pad); top: calc(var(--vh) * 0.13); width: min(38vw, 500px); }
 .s6 .h2 { max-width: 13ch; }
-.perm { margin-top: 3vh; width: min(380px, 100%); }
+.perm { margin-top: calc(var(--vh) * 0.03); width: min(380px, 100%); }
 .perm legend { font-size: 17px; font-weight: 700; padding: 0 0 8px; }
 .perm button { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 46px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 560; text-align: left; transition: opacity .25s; }
 .perm button[aria-checked="false"] { opacity: .7; }
@@ -164,7 +164,7 @@ html.js .plan { position: absolute; width: 1px; height: 1px; overflow: hidden; c
 .perm button[aria-checked="true"] i::after { transform: translateX(20px); background: var(--ink); }
 html.day .perm button[aria-checked="true"] i::after { background: var(--chalk); }
 .seen { border-top: 1px solid var(--line); padding-top: 10px; font-size: 16px; color: var(--fg2); min-height: 3.2em; }
-html.js .s6 .why { position: fixed; right: var(--pad); bottom: 6vh; width: 21ch; font-size: clamp(17px, 1.35vw, 20px); }
+html.js .s6 .why { position: fixed; right: var(--pad); bottom: calc(var(--vh) * 0.06); width: 21ch; font-size: clamp(17px, 1.35vw, 20px); }
 .why .body { color: var(--fg); }
 .why .body + .body { margin-top: 1em; }
 .parts { position: absolute; left: 0; top: 0; }
@@ -176,19 +176,19 @@ html.js .s6 .why { position: fixed; right: var(--pad); bottom: 6vh; width: 21ch;
 .key { display: none; }
 
 /* ---------- 7 ---------- */
-.big { position: absolute; left: 0; right: 0; top: 15vh; text-align: center; font-weight: 800; line-height: .84; letter-spacing: -.02em; white-space: nowrap; }
+.big { position: absolute; left: 0; right: 0; top: calc(var(--vh) * 0.15); text-align: center; font-weight: 800; line-height: .84; letter-spacing: -.02em; white-space: nowrap; }
 .big .num { font-stretch: 125%; font-size: clamp(88px, 21vw, 420px); display: block; }
 .big .unit { font-stretch: 62%; font-size: clamp(30px, 5vw, 96px); font-weight: 500; display: block; margin-top: .14em; }
-.hours { position: absolute; left: 0; right: 0; top: 10vh; text-align: center; font-size: 15px; font-weight: 620; letter-spacing: .12em; font-stretch: 110%; }
-.s7 .body { position: absolute; left: var(--pad); bottom: 3vh; max-width: 40ch; font-size: 16px; }
+.hours { position: absolute; left: 0; right: 0; top: calc(var(--vh) * 0.1); text-align: center; font-size: 15px; font-weight: 620; letter-spacing: .12em; font-stretch: 110%; }
+.s7 .body { position: absolute; left: var(--pad); bottom: calc(var(--vh) * 0.03); max-width: 40ch; font-size: 16px; }
 
 /* ---------- 8 ---------- */
-.end { position: absolute; right: var(--pad); top: 17vh; text-align: right; font-weight: 800; line-height: .86; letter-spacing: -.02em; white-space: nowrap; }
+.end { position: absolute; right: var(--pad); top: calc(var(--vh) * 0.17); text-align: right; font-weight: 800; line-height: .86; letter-spacing: -.02em; white-space: nowrap; }
 .end span { display: block; }
 .end .e1 { font-stretch: 62%; font-size: clamp(40px, 6.6vw, 130px); font-weight: 620; }
 .end .e2 { font-stretch: 125%; font-size: clamp(60px, 13.4vw, 270px); }
 .end .e3 { font-stretch: 62%; font-size: clamp(40px, 6.6vw, 130px); font-weight: 620; margin-top: .06em; }
-.cta { position: absolute; right: var(--pad); bottom: 9vh; text-align: right; max-width: 330px; }
+.cta { position: absolute; right: var(--pad); bottom: calc(var(--vh) * 0.09); text-align: right; max-width: 330px; }
 .cta p { margin-top: 14px; font-size: 16px; color: var(--fg2); text-wrap: pretty; }
 
 /* ---------- son ---------- */
@@ -217,10 +217,10 @@ html.js .s6 .why { position: fixed; right: var(--pad); bottom: 6vh; width: 21ch;
   .after { right: auto; left: var(--pad); bottom: auto; top: calc(84px + 16.4vw * 2.7 + 18px); max-width: 26ch; font-size: 16px; }
   .s3 .col { top: 74px; width: auto; right: var(--pad); }
   .s3 .body { margin-top: 10px; max-width: 32ch; font-size: 16px; }
-  .now { right: auto; left: var(--pad); top: auto; bottom: calc(46vh + 34px); width: min(280px, calc(100vw - 2 * var(--pad))); padding-top: 10px; }
+  .now { right: auto; left: var(--pad); bottom: auto; top: max(112px, calc(var(--vh) * 0.54 - 238px)); width: min(280px, calc(100vw - 2 * var(--pad))); padding-top: 10px; }
   .now-t { font-size: 28px; } .now-s { display: none; }
   .btn-do { margin-top: 12px; min-height: 48px; }
-  .dial { height: 46vh; }
+  .dial { height: calc(var(--vh) * 0.46); }
   .labels span { font-size: 14px; } .labels span.cur { font-size: 18px; }
   .hint { display: none; }
   html.js .s4 .frame { display: grid; grid-template-rows: auto auto 1fr; padding: 74px var(--pad) 16px; }
@@ -261,18 +261,23 @@ html.js .s6 .why { position: fixed; right: var(--pad); bottom: 6vh; width: 21ch;
   .cta p { font-size: 16px; }
 }
 /* kısa telefon: sahneler uzar, yazılar sırayla gelir; hiçbiri atılmaz */
-@media (max-width: 760px) and (max-aspect-ratio: 1/1) and (max-height: 700px) {
-  .s3 { --len: 4.4 !important; } .s4 { --len: 4.2 !important; } .s5 { --len: 4.2 !important; } .s6 { --len: 4 !important; }
-  .lede { font-size: 16px; max-width: none; right: var(--pad); }
-  .cta { max-width: 54vw; bottom: 26px; } .cta p { margin-top: 10px; }
-  .now { bottom: calc(46vh + 30px); }
-  .now-t { font-size: 25px; } .btn-do { margin-top: 8px; }
-  .say p { font-size: 26px; line-height: 1.3; }
-  .say { margin-top: 8px; } .facts { margin-top: 12px; }
-  .s5 .h2, .s6 .h2 { font-size: 26px; }
-  .filters button { font-size: 19px; }
-  .perm { margin-top: 6px; }
-  .seen { min-height: 0; }
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  html.short .s3 { --len: 4.4 !important; } html.short .s4 { --len: 4.2 !important; } html.short .s5 { --len: 4.2 !important; } html.short .s6 { --len: 4 !important; }
+  html.short .lede { font-size: 16px; max-width: none; right: var(--pad); }
+  html.short .cta { max-width: 54vw; bottom: 26px; } html.short .cta p { margin-top: 10px; }
+  html.short .now-t { font-size: 25px; } html.short .btn-do { margin-top: 8px; }
+  html.short .say p { font-size: 26px; line-height: 1.3; }
+  html.short .say { margin-top: 8px; } html.short .facts { margin-top: 12px; }
+  html.short .s5 .h2, html.short .s6 .h2 { font-size: 26px; }
+  html.short .filters button { font-size: 19px; }
+  html.short .perm { margin-top: 6px; }
+  html.short .seen { min-height: 0; }
+  /* çok kısa: küçük iPhone, adres çubuğu açık */
+  html.tiny .lede { top: calc(74px + 25vw + 12px); font-size: 15px; line-height: 1.36; }
+  html.tiny .s3 .col { top: 66px; }
+  html.tiny .key { display: none; }
+  html.tiny .big { top: 90px; } html.tiny .big .num { font-size: 27vw; }
+  html.tiny .s7 .body { top: calc(90px + 27vw + 11vw + 14px); max-width: none; font-size: 15px; line-height: 1.38; }
 }
 /* kısa geniş ekran */
 @media (min-aspect-ratio: 1/1) and (max-height: 620px) {
@@ -299,19 +304,19 @@ html.rm .h1 .l1, html.rm .h1 .l2 { animation: none; }
 
 /* dik tablet */
 @media (min-width: 761px) and (max-width: 1180px) and (min-aspect-ratio: 4/5) {
-  html.js .s6 .why { width: 252px; bottom: 4vh; font-size: 15.5px; }
+  html.js .s6 .why { width: 252px; bottom: calc(var(--vh) * 0.04); font-size: 15.5px; }
   .why .body { font-size: 15.5px; }
 }
 @media (min-width: 761px) and (max-aspect-ratio: 4/5) {
-  html.js .s6 .why { right: auto; left: var(--pad); bottom: 6vh; width: 30ch; }
+  html.js .s6 .why { right: auto; left: var(--pad); bottom: calc(var(--vh) * 0.06); width: 30ch; }
   .cta { max-width: 40vw; }
   .field { left: var(--pad); }
   /* 1: maç yukarıda, gün aşağıda; koşucu ikisinin arasında, ufkun üstünde */
-  .h1 { top: 10vh; bottom: 6vh; display: flex; flex-direction: column; justify-content: space-between; }
+  .h1 { top: calc(var(--vh) * 0.1); bottom: calc(var(--vh) * 0.06); display: flex; flex-direction: column; justify-content: space-between; }
   .h1 .l1 { margin-bottom: 0; font-size: 12vw; } .h1 .l2 { margin-top: 0; font-size: 14.3vw; }
-  .lede { top: calc(10vh + 10.1vw + 26px); font-size: 20px; max-width: 30ch; }
-  .q { top: 12vh; font-size: 13.4vw; }
-  .after { bottom: auto; top: calc(12vh + 13.4vw * 2.7 + 28px); font-size: 20px; max-width: 30ch; }
+  .lede { top: calc(calc(var(--vh) * 0.1) + 10.1vw + 26px); font-size: 20px; max-width: 30ch; }
+  .q { top: calc(var(--vh) * 0.12); font-size: 13.4vw; }
+  .after { bottom: auto; top: calc(calc(var(--vh) * 0.12) + 13.4vw * 2.7 + 28px); font-size: 20px; max-width: 30ch; }
   .say p { font-size: 5.8vw; }
   .h2 { font-size: clamp(36px, 5.6vw, 52px); }
   .body { font-size: 19px; }
@@ -319,15 +324,15 @@ html.rm .h1 .l1, html.rm .h1 .l2 { animation: none; }
   .perm legend, .perm button { font-size: 18px; } .perm button { min-height: 50px; }
   .big .num { font-size: 27vw; }
   .end .e1, .end .e3 { font-size: 9vw; } .end .e2 { font-size: 15vw; }
-  html.js .key { display: block; position: absolute; right: var(--pad); bottom: 3vh; max-width: 30ch; font-size: 15px; color: var(--fg2); text-align: right; }
+  html.js .key { display: block; position: absolute; right: var(--pad); bottom: calc(var(--vh) * 0.03); max-width: 30ch; font-size: 15px; color: var(--fg2); text-align: right; }
   .parts { display: none; }
   .s4 .say { width: auto; right: var(--pad); }
-  .s4 .recs { top: auto; bottom: 12vh; }
-  .s4 .facts { bottom: 12vh; max-width: 30ch; }
+  .s4 .recs { top: auto; bottom: calc(var(--vh) * 0.12); }
+  .s4 .facts { bottom: calc(var(--vh) * 0.12); max-width: 30ch; }
   .s5 .col { width: auto; right: var(--pad); }
   .s5 .h2 { max-width: none; }
   .s5 .body, .rule, .fsum { max-width: 46ch; }
-  .field { top: 56vh; }
+  .field { top: calc(var(--vh) * 0.56); }
 }
 
 /* ---------- yatay tutulan telefon ---------- */
@@ -335,14 +340,14 @@ html.rm .h1 .l1, html.rm .h1 .l2 { animation: none; }
   .h2 { font-size: 27px; }
   .lede { top: 58px; font-size: 14px; line-height: 1.4; max-width: 32ch; }
   .big .num { font-size: 18.5vw; } .big .unit { font-size: 4.4vw; }
-  .end .e1, .end .e3 { font-size: 10.5vh; } .end .e2 { font-size: 21vh; }
-  .cta { bottom: 5vh; } .cta .btn { min-height: 48px; font-size: 18px; } .cta p { margin-top: 10px; font-size: 14px; }
+  .end .e1, .end .e3 { font-size: calc(var(--vh) * 0.105); } .end .e2 { font-size: calc(var(--vh) * 0.21); }
+  .cta { bottom: calc(var(--vh) * 0.05); } .cta .btn { min-height: 48px; font-size: 18px; } .cta p { margin-top: 10px; font-size: 14px; }
   .s3 .col, .s5 .col, .s6 .col, .s4 .h2 { top: 58px; }
   .s3 .body { margin-top: 8px; font-size: 15px; }
   .now { top: 58px; width: 264px; padding-top: 8px; }
   .now-t { font-size: 24px; margin-top: 2px; } .now-s, .now-2, .hint { display: none; }
   .btn-do { margin-top: 8px; min-height: 44px; }
-  .dial { height: 50vh; }
+  .dial { height: calc(var(--vh) * 0.5); }
   .say { top: 108px; width: calc(100vw - 2 * var(--pad) - 268px); } .say p { font-size: clamp(22px, 3.1vw, 26px); }
   .facts { max-width: calc(100vw - 2 * var(--pad) - 268px); font-size: 14px; bottom: 14px; }
   .recs { bottom: 14px; width: 240px; padding-top: 8px; }
