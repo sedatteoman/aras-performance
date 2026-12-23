@@ -1,25 +1,224 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f5f5" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Equry Fit" />
-    <meta name="description" content="Equry Fit — Sporcu gelişim ve günlük yaşam yönetimi" />
-    <title>Equry Fit</title>
-    <script type="module" crossorigin src="/assets/index-B2ahzHlc.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-CjFG0bs_.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-DD6mLEHm.js">
-    <link rel="modulepreload" crossorigin href="/assets/AuthContext-DTfjmIhs.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Dbmru_yO.css">
-  <link rel="manifest" href="/manifest.webmanifest"></head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<script>
+// Uygulamanın girişi eskiden bu adresti: girişli kişi uygulamaya, e-posta bağlantısı ilgili ekrana geçer. Girişliyken sayfayı görmek için: /?tanitim
+(function () {
+  var q = location.search, h = location.hash, all = q.slice(1) + '&' + h.slice(1)
+  if (/(^|&)(access_token|refresh_token|code|token_hash|error|error_code|error_description)=/.test(all)) {
+    location.replace((/(^|&)type=recovery(&|$)/.test(all) ? '/yeni-sifre' : '/giris') + q + h)
+    return
+  }
+  if (/[?&]tanitim\b/.test(q)) return
+  try { if (JSON.parse(localStorage.getItem('aras-auth')).refresh_token) location.replace('/bugun') } catch (e) { /* giriş yok */ }
+})()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equry Fit · Maç 90 dakika. Gün 1.440.</title>
+<meta name="description" content="Bir maç 90 dakika sürer, bir gün 1.440. Equry Fit genç sporcunun kalan 1.350 dakikasını sıraya koyar: uyku, kahvaltı, okul, ders, yol. Sporcu için, veli için, antrenör için.">
+<meta name="theme-color" content="#0F1729">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131A2B'/%3E%3Cpath d='M45 15H21v34h24M21 15v34' fill='none' stroke='%23F6F7F5' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24 32h14' stroke='%23F0512D' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://equryfit.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Equry Fit">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://equryfit.com/">
+<meta property="og:title" content="Equry Fit · Maç 90 dakika. Gün 1.440.">
+<meta property="og:description" content="Genç sporcunun saha dışındaki 1.350 dakikasını sıraya koyar.">
+<meta property="og:image" content="https://equryfit.com/tanitim/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tanitim/css/site.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#bas" aria-label="Equry Fit, sayfanın başı">EQURY FIT</a>
+  <span class="clock" aria-hidden="true"><span id="clock">05.20</span></span>
+  <a class="open" href="/giris">Uygulamayı aç</a>
+</header>
+
+<main id="bas">
+
+  <!-- 1 · şafaktan önce -->
+  <section class="sc s1" data-scene="1" style="--len:2.3">
+    <div class="under">
+      <h1 class="h1">
+        <span class="l1">Maç <span class="sig">90</span> dakika.</span>
+        <span class="l2">Gün 1.440.</span>
+      </h1>
+    </div>
+    <div class="frame">
+      <p class="lede" data-at="0 0.8">Bu sayfada 1.440 nokta var. Her biri genç bir sporcunun bir dakikası. Kırmızı olan doksanı sahada geçer.</p>
+    </div>
+  </section>
+
+  <!-- 2 · kalan 1.350 -->
+  <section class="sc s2" data-scene="2" style="--len:2.7">
+    <div class="under">
+      <h2 class="q" data-at="0.3 1"><span>Kalan</span> <span class="num">1.350</span> <span>dakikada</span> <span>ne oluyor?</span></h2>
+    </div>
+    <div class="frame">
+      <p class="sum" data-at="0 0.26"><span class="a">1.440</span><span class="op">−</span><span class="b">90</span></p>
+      <p class="take" data-at="0.02 0.26">Doksan dakikayı çıkarın. Geriye bir çift ayakkabı kalır.</p>
+      <p class="after" data-at="0.52 1">Uyku, kahvaltı, okul, ders, yol. Sahaya çıkan sporcuyu bu dakikalar hazırlar.</p>
+    </div>
+  </section>
+
+  <!-- 3 · sabah: gün, önümüzden geçen bir bant -->
+  <section class="sc s3" data-scene="3" style="--len:3.8">
+    <div class="frame">
+      <div class="col">
+        <h2 class="h2" data-at="0 1">Gün, sırayla gelir.</h2>
+        <p class="body" data-at="0.04 1" data-s="0.04 0.3">Equry Fit günü baştan sona dizer. Sporcu hepsini birden görmez; ekranda tek bir iş durur: şimdi yapılacak olan.</p>
+      </div>
+      <ol class="plan" aria-label="Örnek bir maç gününün planı">
+        <li><span>07.00</span>Kahvaltı<i>45</i></li>
+        <li><span>07.45</span>Yol<i>45</i></li>
+        <li><span>08.30</span>Okul<i>420</i></li>
+        <li><span>15.30</span>Ara öğün<i>30</i></li>
+        <li><span>16.00</span>Yol ve ısınma<i>60</i></li>
+        <li class="on"><span>17.00</span>Maç<i>90</i></li>
+        <li><span>18.30</span>Duş ve yol<i>45</i></li>
+        <li><span>19.15</span>Akşam yemeği<i>45</i></li>
+        <li><span>20.00</span>Ders<i>60</i></li>
+        <li><span>21.00</span>Kitap<i>30</i></li>
+        <li><span>21.30</span>Yatış hazırlığı<i>30</i></li>
+        <li><span>22.00</span>Uyku<i>540</i></li>
+        <li class="tot"><span></span>Toplam, dakika<i>1.440</i></li>
+      </ol>
+      <div class="now" data-at="0.06 1" data-s="0.34 1">
+        <p class="now-k"><span>Şimdi</span> · <span id="nowTime">07.00</span></p>
+        <p class="now-t" id="nowTitle" aria-live="polite">Kahvaltı</p>
+        <p class="now-s">Şimdi yapma zamanı.</p>
+        <button type="button" class="btn-do" id="btnDone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Yaptım!</button>
+        <div class="now-2">
+          <button type="button" id="btnLater">15 dk sonra</button>
+          <button type="button" id="btnSkip">Yapamadım</button>
+        </div>
+      </div>
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Günün saati" aria-valuemin="420" aria-valuemax="1320" aria-valuenow="420" aria-valuetext="07.00, Kahvaltı" data-at="0 1">
+        <div class="tick" aria-hidden="true"><b id="tickTime">07.00</b></div>
+        <div class="labels" id="labels" aria-hidden="true"></div>
+      </div>
+      <p class="hint" data-at="0.1 0.7">Günü sürükleyin ya da “Yaptım!” deyin. Kırmızı bölüm maçtır.</p>
+    </div>
+  </section>
+
+  <!-- 4 · öğle: anlat -->
+  <section class="sc s4" data-scene="4" style="--len:3.6">
+    <div class="frame">
+      <h2 class="h2" data-at="0 1">Yazmak yerine anlatır.</h2>
+      <blockquote class="say" id="say"><p>
+        <span class="w">“Kahvaltıda</span> <span class="slot"><span class="w tok" data-to="t1">iki yumurta</span></span> <span class="w">yedim,</span>
+        <span class="slot"><span class="w tok" data-to="t2">süt</span></span> <span class="w">içtim,</span> <span class="w">sonra</span>
+        <span class="slot"><span class="w tok" data-to="t3" data-swap="1">yarım saat</span></span> <span class="slot"><span class="w tok" data-to="t4" data-swap="1">kitap</span></span> <span class="w">okudum.”</span>
+      </p></blockquote>
+      <p class="facts" data-at="0.62 1" data-m="0.12 0.47">Cümleyi uygulamanın kendi kuralları ayırır; bir yapay zekâya gönderilmez. Ses kaydı alınmaz. Sporcu bakar, doğruysa kaydeder.</p>
+      <div class="recs" id="recs">
+        <p class="recs-h">Doğru mu anladım?</p>
+        <div class="rec">
+          <p class="rec-t">Kahvaltı</p>
+          <p class="rec-v"><span id="t1">iki yumurta</span><span class="sep">, </span><span id="t2">süt</span></p>
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </div>
+        <div class="rec">
+          <p class="rec-t"><span id="t4">Kitap</span> okuma</p>
+          <p class="rec-v"><span id="t3">30 dk</span></p>
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </div>
+        <div class="recs-b">
+          <button type="button" class="btn-save" id="btnSave">Doğru, kaydet</button>
+          <button type="button" class="btn-re" id="btnRe">Baştan anlat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · ikindi: antrenör -->
+  <section class="sc s5" data-scene="5" style="--len:3.6">
+    <div class="frame">
+      <div class="col">
+        <h2 class="h2" data-at="0 1">Antrenör, sahaya çıkmadan bilir.</h2>
+        <p class="body" data-at="0.04 1" data-m="0.04 0.36">Kim az uyudu, kim ağrı yazdı, kim sabah formunu doldurmadı. Her gün tek tek mesajla sorulan şey tek ekranda durur.</p>
+        <div class="filters" role="group" aria-label="Takımda kimi arıyorsunuz?" data-at="0.06 1" data-m="0.4 1">
+          <button type="button" aria-pressed="true" data-f="0">Az uyuyan <b>3</b></button>
+          <button type="button" aria-pressed="false" data-f="1">Ağrı yazan <b>1</b></button>
+          <button type="button" aria-pressed="false" data-f="2">Formu yazmayan <b>2</b></button>
+        </div>
+        <p class="fsum" id="fsum" aria-live="polite" data-at="0.06 1" data-m="0.4 1">Ege 6 sa 15 dk · Ada 5 sa 45 dk · Bora 6 sa 30 dk</p>
+        <p class="rule" data-at="0.3 1" data-m="0.08 0.36">Ağrı ya da hastalık yazan sporcu için ekranda tek bir not çıkar: zorlamayın, velisiyle konuşun.</p>
+      </div>
+      <div class="field" id="field" aria-hidden="true"></div>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <p class="fine" data-at="0.1 1">Her halka bir sporcunun 24 saati: 96 nokta, her nokta 15 dakika. Kalın yay uyku, kırmızı maç. İsimler ve saatler örnektir.</p>
+    </div>
+  </section>
+
+  <!-- 6 · akşam: veli -->
+  <section class="sc s6" data-scene="6" style="--len:3.4">
+    <div class="frame">
+      <div class="col">
+        <h2 class="h2" data-at="0 1">Antrenör, sizin izin verdiğiniz kadarını görür.</h2>
+        <fieldset class="perm" data-at="0.04 1" data-m="0.04 0.56">
+          <legend>Hocanız bunları görsün mü?</legend>
+          <button type="button" role="switch" aria-checked="true" data-reg="2"><span>Antrenman</span><i aria-hidden="true"></i></button>
+          <button type="button" role="switch" aria-checked="true" data-reg="0"><span>Uyku</span><i aria-hidden="true"></i></button>
+          <button type="button" role="switch" aria-checked="true" data-reg="3"><span>Ağrı ve sakatlık</span><i aria-hidden="true"></i></button>
+          <button type="button" role="switch" aria-checked="false" data-reg="4"><span>Hastalık bildirimi</span><i aria-hidden="true"></i></button>
+          <button type="button" role="switch" aria-checked="false" data-reg="1"><span>Yemek kayıtları</span><i aria-hidden="true"></i></button>
+          <button type="button" role="switch" aria-checked="false" data-reg="5"><span>Kitap okuma</span><i aria-hidden="true"></i></button>
+          <p class="seen" id="seen" aria-live="polite">Antrenör şu an 3 bölümü görüyor.</p>
+        </fieldset>
+        <div class="why" data-at="0.3 1" data-m="0.6 1">
+          <p class="body">Kapattığınız bölüm antrenörün ekranına hiç gelmez. Kararınızı istediğiniz gün değiştirirsiniz.</p>
+          <p class="body">Antrenör ile sporcu arasında veliden gizli mesajlaşma yoktur. Antrenörün notunu veli de okur.</p>
+        </div>
+      </div>
+      <div class="parts" id="parts" aria-hidden="true"></div>
+      <p class="key" data-at="0.04 1">Sönük kalan bölüm antrenöre kapalı.</p>
+    </div>
+  </section>
+
+  <!-- 7 · gece -->
+  <section class="sc s7" data-scene="7" style="--len:2.6">
+    <div class="under">
+      <h2 class="big" data-at="0.04 1"><span class="num">540</span> <span class="unit">dakika.</span></h2>
+    </div>
+    <div class="frame">
+      <p class="hours" data-at="0.1 1">22.00 – 07.00</p>
+      <p class="body" data-at="0.2 1">Dokuz sıra, dokuz saat; her sırada altmış dakika. Ayakkabılar kapının yanında bekler. Uygulama yatış ve kalkış saatini yazar, gerisine karışmaz.</p>
+    </div>
+  </section>
+
+  <!-- 8 · ilk ışık -->
+  <section class="sc s8" data-scene="8" style="--len:1.7">
+    <div class="under">
+      <h2 class="end" data-at="0 1"><span class="e1">Yarın</span> <span class="e2">1.440</span> <span class="e3">dakika daha.</span></h2>
+    </div>
+    <div class="frame">
+      <div class="cta" data-at="0.15 1">
+        <a class="btn" href="/giris">Uygulamayı aç</a>
+        <p>Telefonun tarayıcısında açılır, ana ekrana eklenir. Mağazadan indirme yok.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-m">EQURY FIT</p>
+  <p>Sporcu gelişim ve günlük yaşam yönetimi.</p>
+  <p class="foot-s">Bu sayfadaki isimler ve saatler örnektir. <a href="#bas">equryfit.com</a></p>
+</footer>
+
+<script src="/tanitim/js/figure.js"></script>
+<script src="/tanitim/js/stage.js"></script>
+<script src="/tanitim/js/main.js"></script>
+</body>
 </html>
