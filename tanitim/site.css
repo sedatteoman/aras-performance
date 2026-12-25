@@ -168,7 +168,7 @@ dl .kapali{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sis-koyu)}.
   .kapak-sahne .tel{top:9%;margin-left:calc(var(--w)*-.40)}
   .canta{width:min(28vw,500px);left:-27%;bottom:-3%}
   .top{width:min(13vw,215px);right:-5%;top:3%}
-  .film{height:auto;aspect-ratio:16/8.4;max-height:92vh;min-height:300px;width:auto}
+  .film{height:min(52.500vw,92vh);min-height:300px}
   .film::after{background:linear-gradient(90deg,#071320d9,#07132073 36%,#07132000 62%)}
   .film h2{font-size:clamp(2.250rem,5.600vw,5.500rem);bottom:clamp(26px,4.500vw,72px)}
   .durdur{right:24px;bottom:24px}
@@ -206,6 +206,6 @@ dl .kapali{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sis-koyu)}.
   .ust{padding-block:6px}.kapak{min-height:300px;height:auto}.kapak-yazi{padding-block:20px}.kapak-yazi h1{font-size:2.500rem}.kapak-yazi p{margin:10px 0 14px;font-size:1.0625rem}.dugme.buyuk{min-height:50px}
   .canta{width:20vw;left:-10%}.an{min-height:430px;height:auto}.saat{font-size:7rem}.an-yazi p:not(.saat){font-size:1.0625rem}
   .agri{min-height:340px}
-  .film{aspect-ratio:16/7.4}
+  .film{height:min(46vw,92vh)}.film img,.film video{object-position:71% 14%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.nesne{transform:none}}
