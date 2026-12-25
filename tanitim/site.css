@@ -201,7 +201,7 @@ dl .kapali{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sis-koyu)}.
   .son img{position:absolute;right:-4%;bottom:-9%;width:min(47%,800px);margin:0}
   .son p{max-width:22em}
 }
-@media (min-width:560px) and (max-width:1099px){.an-sahne .nesne{width:22vw;left:-10%;bottom:4%}.an-sahne .genis{width:23vw;left:-7%}.an-yazi{padding-right:3vw}}
+@media (min-width:560px) and (max-width:1099px){.an-sahne .nesne,.an-sahne .genis{width:15vw;left:auto;right:calc(50% + var(--w)*.30);bottom:4%}.an-yazi{padding-right:3vw}}
 @media (min-width:560px) and (orientation:landscape) and (max-height:500px){
   .ust{padding-block:6px}.kapak{min-height:300px;height:auto}.kapak-yazi{padding-block:20px}.kapak-yazi h1{font-size:2.500rem}.kapak-yazi p{margin:10px 0 14px;font-size:1.0625rem}.dugme.buyuk{min-height:50px}
   .canta{width:20vw;left:-10%}.an{min-height:430px;height:auto}.saat{font-size:7rem}.an-yazi p:not(.saat){font-size:1.0625rem}
