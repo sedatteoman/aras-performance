@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-// Uygulamanın girişi eskiden bu adresti: girişli kişi uygulamaya, e-posta bağlantısı ilgili ekrana geçer. Girişliyken sayfayı görmek için: /?tanitim
+// Ana sayfa girişli kişide de açık kalır. Yalnızca e-posta bağlantısı ilgili ekrana, ana ekrana eklenmiş eski simge uygulamaya geçer.
 (function () {
   var q = location.search, h = location.hash, all = q.slice(1) + '&' + h.slice(1)
   if (/(^|&)(access_token|refresh_token|code|token_hash|error|error_code|error_description)=/.test(all)) {
     location.replace((/(^|&)type=recovery(&|$)/.test(all) ? '/yeni-sifre' : '/giris') + q + h)
     return
   }
-  if (/[?&]tanitim\b/.test(q)) return
-  try { if (JSON.parse(localStorage.getItem('aras-auth')).refresh_token) location.replace('/bugun') } catch (e) { /* giriş yok */ }
+  if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) location.replace('/bugun')
 })()
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -40,7 +39,7 @@
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
 <header class="ust">
-  <a class="ad" href="/?tanitim" aria-label="Equry Fit, sayfanın başı">Equry Fit</a>
+  <a class="ad" href="/" aria-label="Equry Fit, sayfanın başı">Equry Fit</a>
   <a class="dugme" href="/giris">Uygulamayı aç</a>
 </header>
 
